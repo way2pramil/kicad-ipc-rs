@@ -10,7 +10,7 @@ Control KiCad programmatically from Rust with an async-first API and optional bl
 
 ## Status
 
-Beta. All KiCad v10.0.1 API commands are implemented and covered by CI tests.
+Beta. All KiCad v10.0.1 API commands are implemented and covered by CI tests. Verified wire-compatible with KiCad 10.0.4 (IPC protobuf schema unchanged from 10.0.1).
 
 - Async API (default): primary supported surface
 - Sync/blocking wrapper API (`feature = "blocking"`): wraps async calls on a dedicated Tokio runtime thread
@@ -26,7 +26,7 @@ Migration notes:
 
 ## Prerequisites
 - **Rust 1.70+** (edition 2021)
-- **KiCad 10.0.1+** running with the IPC API enabled
+- **KiCad 10.0.1 through 10.0.4** running with the IPC API enabled
 - The `nng` transport library is bundled automatically via [nng-rs](https://crates.io/crates/nng)
 
 ### Enabling the KiCad IPC API
@@ -198,7 +198,7 @@ See the [examples/](examples/) directory for full source.
 
 ## KiCad Version Compatibility
 
-This crate currently targets KiCad 10.0.1 IPC bindings. New KiCad versions are adopted as maintainers regenerate protos and validate wrapper behavior.
+This crate targets KiCad 10.0.1 IPC bindings and is verified wire-compatible with KiCad 10.0.4 (the IPC protobuf schema is unchanged between these releases). New KiCad versions are adopted as maintainers regenerate protos and validate wrapper behavior.
 
 ## KiCad v10.0.1 API Reference
 
@@ -291,7 +291,7 @@ This crate ships checked-in Rust protobuf output under `src/proto/generated/`.
 
 - Consumers do **not** need KiCad source checkout or git submodules
 - Maintainers regenerate bindings from KiCad upstream via the `kicad` git submodule
-- Current proto pin: KiCad `10.0.1` (`KICAD_API_VERSION = 10.0.1-0-g2db9e5a72b`)
+- Current proto pin: KiCad `10.0.4` (`KICAD_API_VERSION = 10.0.4-0-gf7414d4`)
 Maintainer refresh flow:
 
 ```bash

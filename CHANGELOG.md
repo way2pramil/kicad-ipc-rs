@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Bump vendored KiCad source to 10.0.4 (`f7414d41`) and refresh `KICAD_API_VERSION`. The IPC protobuf schema is bit-identical between KiCad 10.0.1 and 10.0.4, so generated bindings are unchanged; only the version pin and docs are updated to declare 10.0.4 support.
+
 ## [0.5.1](https://github.com/Milind220/kicad-ipc-rs/compare/v0.5.0...v0.5.1) - 2026-05-25
 
 ### Fixed
